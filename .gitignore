@@ -1,0 +1,77 @@
+# ============================================
+# 通用
+# ============================================
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Thumbs.db
+*.swp
+*~
+build/
+
+# 敏感信息 / 本地环境配置（务必不要提交）
+.env
+.env.*
+!.env.example
+local.properties
+keystore.properties
+*.jks
+*.keystore
+
+# ============================================
+# iOS / Xcode（ShoppingCart-iOS/）
+# ============================================
+# Xcode 用户级状态（窗口、断点、UI 状态），每人本地不同
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+*.xccheckout
+*.moved-aside
+*.pbxuser
+*.mode1v3
+*.mode2v3
+*.perspectivev3
+
+# 构建产物
+DerivedData/
+*.hmap
+*.ipa
+*.dSYM
+*.dSYM.zip
+*.xcarchive
+
+# Swift Package Manager（注意：Package.resolved 需要提交，不要忽略）
+.build/
+.swiftpm/
+**/xcshareddata/swiftpm/configuration/
+
+# Swift Playgrounds
+.playground/
+timeline.xctimeline
+playground.xcworkspace
+
+# ============================================
+# Android / Gradle（ShoppingCart-Android/）
+# ============================================
+.gradle/
+captures/
+.externalNativeBuild/
+.cxx/
+.kotlin/
+kotlin-js-store/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+
+# ============================================
+# IDE / 编辑器
+# ============================================
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+.vscode/
