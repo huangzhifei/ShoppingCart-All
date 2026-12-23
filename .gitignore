@@ -10,6 +10,20 @@ Thumbs.db
 *~
 build/
 
+# ============================================
+# macOS 系统文件与目录
+# ============================================
+.Spotlight-V100/
+.Trashes/
+.fseventsd/
+.TemporaryItems/
+.DocumentRevisions-V100/
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+
+# 注意：Resources 里的图片（*.png / *.jpg）、字体（*.ttf）、Assets.xcassets 必须提交，
+# 不要在这里加图片/字体通配规则；LaunchScreen.storyboard 也必须提交。
+
 # 敏感信息 / 本地环境配置（务必不要提交）
 .env
 .env.*
@@ -18,6 +32,9 @@ local.properties
 keystore.properties
 *.jks
 *.keystore
+*.p12
+*.mobileprovision
+*.provisionprofile
 
 # ============================================
 # iOS / Xcode（ShoppingCart-iOS/）
@@ -40,11 +57,16 @@ DerivedData/
 *.dSYM
 *.dSYM.zip
 *.xcarchive
+*.xcresult
 
 # Swift Package Manager（注意：Package.resolved 需要提交，不要忽略）
 .build/
 .swiftpm/
 **/xcshareddata/swiftpm/configuration/
+!**/Package.resolved
+
+# 工程文件与共享 scheme 必须提交：不要整体忽略 *.xcodeproj / *.xcworkspace
+!**/xcshareddata/xcschemes/*.xcscheme
 
 # Swift Playgrounds
 .playground/
@@ -54,6 +76,7 @@ playground.xcworkspace
 # ============================================
 # Android / Gradle（ShoppingCart-Android/）
 # ============================================
+# 本地 SDK/NDK 路径（local.properties）与签名配置见上方「敏感信息」
 .gradle/
 captures/
 .externalNativeBuild/
@@ -65,13 +88,26 @@ kotlin-js-store/
 *.ap_
 *.dex
 *.class
+*.hprof
 
 # ============================================
 # IDE / 编辑器
 # ============================================
+# JetBrains（IntelliJ IDEA / Android Studio）
 .idea/
 *.iml
 *.iws
 *.ipr
 out/
+.navigation/
+
+# VS Code
 .vscode/
+*.code-workspace
+.history/
+
+# 崩溃转储（JVM / Android 模拟器）
+hs_err_pid*
+replay_pid*
+
+# 说明：.trae/rules/ 是项目规则，必须提交，因此不忽略 .trae/
