@@ -6,7 +6,10 @@
 //
 
 import Foundation
+import UIKit
 
-struct OnBoardingModel: Codable {
-    
+struct OnBoardingModel {
+    var title: String?
+    var image: UIImage?
+    var description: String?
 }
