@@ -77,20 +77,12 @@
           "product-name": "Alamofire",
           "build-phase": { "build-phase": "frameworks" },
         }, {
-          "package": "Alamofire",
-          "product-name": "AlamofireDynamic",
-          "build-phase": { "build-phase": "frameworks" },
-        }, {
           "package": "Kingfisher",
           "product-name": "Kingfisher",
           "build-phase": { "build-phase": "frameworks" },
         }, {
           "package": "SnapKit",
           "product-name": "SnapKit",
-          "build-phase": { "build-phase": "frameworks" },
-        }, {
-          "package": "SnapKit",
-          "product-name": "SnapKit-Dynamic",
           "build-phase": { "build-phase": "frameworks" },
         },
       ],
