@@ -1,16 +1,15 @@
 //
-//  OnBoardingModelCollectionViewCell.swift
+//  OnBoardingCollectionViewCell.swift
 //  ShoppingCart
 //
 //  Created by Eric Huang on 2026/12/28.
 //
 
-import UIKit
 import SnapKit
+import UIKit
 
-final class OnBoardingModelCollectionViewCell: UICollectionViewCell {
-    
-    // 实例谜题，类共享，使用 static let 就是赋值后就不变了
+final class OnBoardingCollectionViewCell: UICollectionViewCell {
+    /// 实例谜题，类共享，使用 static let 就是赋值后就不变了
     static let identifier = "OnBoardingCell"
     
     lazy var onboardingImage = UIImageView()
@@ -24,7 +23,8 @@ final class OnBoardingModelCollectionViewCell: UICollectionViewCell {
         layoutUI()
     }
     
-    required init(coder: NSCoder) {
+    @available(*, unavailable)
+    required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
     }
     
@@ -33,29 +33,24 @@ final class OnBoardingModelCollectionViewCell: UICollectionViewCell {
         slideTitleLbl.text = data.title
         slideDescLbl.text = data.description
     }
-    
 }
 
-extension OnBoardingModelCollectionViewCell: GeneralViewProtocol {
-    func addTarget() {
-        
-    }
+extension OnBoardingCollectionViewCell: GeneralViewProtocol {
+    func addTarget() {}
     
     func setupUI() {
         onboardingImage.createCornerImageView(image: UIImage(named: ""),
                                               tintColor: UIColor.orange,
                                               backgroundColor: UIColor.white,
                                               contentMode: .scaleAspectFit,
-                                              isUserInteractionEnabled: false
-        )
+                                              isUserInteractionEnabled: false)
         
         slideTitleLbl.createLabel(text: "",
                                   backgroundColor: .clear,
                                   textColor: .systemGray,
                                   font: UIFont.Bold_24,
                                   numberOfLines: 2,
-                                  textAlignment: .center
-        )
+                                  textAlignment: .center)
         
         slideDescLbl.createLabel(text: "",
                                  backgroundColor: .clear,
@@ -76,7 +71,7 @@ extension OnBoardingModelCollectionViewCell: GeneralViewProtocol {
     }
 }
 
-extension OnBoardingModelCollectionViewCell {
+extension OnBoardingCollectionViewCell {
     private func onboardingImageConstraint() {
         onboardingImage.snp.makeConstraints { make in
             make.width.equalTo(safeAreaLayoutGuide.snp.width)
@@ -103,5 +98,4 @@ extension OnBoardingModelCollectionViewCell {
             make.leading.trailing.equalTo(safeAreaLayoutGuide)
         }
     }
-    
 }
