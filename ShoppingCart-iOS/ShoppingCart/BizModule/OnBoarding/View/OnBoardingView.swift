@@ -1,0 +1,20 @@
+//
+//  OnBoardingView.swift
+//  ShoppingCart
+//
+//  Created by Eric Huang on 2026/12/28.
+//
+
+import UIKit
+
+class OnBoardingView: UIView {
+
+    /*
+    // Only override draw() if you perform custom drawing.
+    // An empty implementation adversely affects performance during animation.
+    override func draw(_ rect: CGRect) {
+        // Drawing code
+    }
+    */
+
+}
