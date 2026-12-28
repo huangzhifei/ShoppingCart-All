@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import FirebaseAuth
 
 class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
@@ -23,11 +24,15 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         // 2. 初始化 window 并关联 windowScene
         let window = UIWindow(windowScene: windowScene)
         
-        // 3. 设置根控制器（建议套一层 UINavigationController 方便后续跳转）
-        let rootVC = ViewController()
-        
-        let nav = UINavigationController(rootViewController: rootVC)
-        window.rootViewController = nav
+        // 3. 根据用户判断打开主页
+        let currentUser = Auth.auth().currentUser
+        if currentUser != nil {
+            
+        } else {
+            let mainViewController = OnBoardingViewController()
+            let navController = UINavigationController(rootViewController: mainViewController)
+            window.rootViewController = navController
+        }
         
         // 4. 持有 window 并设为可见
         self.window = window
