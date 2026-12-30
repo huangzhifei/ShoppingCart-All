@@ -19,6 +19,7 @@
 
 | 文件 | 内容 |
 |---|---|
+| `firebase.md` | Firebase 项目标识、Firestore `Users` 模型、安全规则与配置文件约定 |
 | `api.md` | 接口协议 |
 | `models.md` | 数据模型字段 |
 | `ui-guidelines.md` | UI 与文案规范 |

@@ -25,7 +25,7 @@ ShoppingCart-All/
 ### ShoppingCart-iOS
 - 语言/Framework：Swift 5、UIKit；**纯代码 UI，禁止使用 Main.storyboard 作为启动入口**（`LaunchScreen.storyboard` 仅作启动图）
 - 启动链路：`AppDelegate` → `UIApplicationSceneManifest` → `SceneDelegate` → `ViewController`
-- Bundle ID：`com.hzf.ShoppingCart`；Deployment Target：iOS 27.2；设备：iPhone + iPad
+- Bundle ID：`com.hzf.ShoppingCart.iOS`；Deployment Target：iOS 27.2；设备：iPhone + iPad
 - 工程文件是新版 JSON 格式（`ShoppingCart.xcodeproj/project.xcproj`），需要 Xcode 26+
 - 构建：`xcodebuild -project ShoppingCart.xcodeproj -scheme ShoppingCart -destination 'generic/platform=iOS Simulator' build`
 
