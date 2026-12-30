@@ -88,6 +88,14 @@
           "build-phase": { "build-phase": "frameworks" },
         }, {
           "package": "firebase-ios-sdk",
+          "product-name": "FirebaseAnalytics",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "package": "firebase-ios-sdk",
+          "product-name": "FirebaseAnalyticsCore",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "package": "firebase-ios-sdk",
           "product-name": "FirebaseAuth",
           "build-phase": { "build-phase": "frameworks" },
         }, {

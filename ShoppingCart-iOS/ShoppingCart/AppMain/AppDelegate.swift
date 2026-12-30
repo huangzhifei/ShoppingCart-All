@@ -6,6 +6,8 @@
 //
 
 import UIKit
+import FirebaseCore
+import FirebaseAnalytics
 
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -13,7 +15,10 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        // Override point for customization after application launch.
+        // 初始化 Firebase，必须在 SceneDelegate 使用 Auth 之前完成
+        FirebaseApp.configure()
+        // 显式开启分析采集：plist 里的 IS_ANALYTICS_ENABLED 是历史字段，新版 SDK 不再读取
+        Analytics.setAnalyticsCollectionEnabled(true)
         return true
     }
 
