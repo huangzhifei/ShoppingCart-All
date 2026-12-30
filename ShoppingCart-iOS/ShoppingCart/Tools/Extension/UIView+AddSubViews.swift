@@ -13,6 +13,10 @@ extension UIView {
             addSubview(subObject)
         }
     }
+
+    func addSubViews(_ views: [UIView]) {
+        views.forEach { addSubview($0) }
+    }
 }
 
 extension UIView {
