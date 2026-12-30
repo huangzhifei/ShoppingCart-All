@@ -39,9 +39,9 @@ final class UserViewModel {
     func register(username: String, email: String, password: String) {
         // 1. 创建 Auth 账号
         Auth.auth().createUser(withEmail: email, password: password) { [weak self] authResult, error in
-            // 失败分支：把 Firebase 返回的原始错误直接透传给调用方，不做包装、不吞掉
+            // 失败分支：把 Firebase Auth 错误翻译成中文描述后透传；未覆盖的错误码保持原文
             if let error {
-                self?.delegate?.didError(error)
+                self?.delegate?.didError(AuthErrorMapper.userFacingError(from: error))
                 return
             }
             // 2. 取 uid / email，取不到时报错，不静默 return
@@ -60,7 +60,7 @@ final class UserViewModel {
             request.displayName = username
             request.commitChanges { [weak self] error in
                 if let error {
-                    self?.delegate?.didError(error)
+                    self?.delegate?.didError(AuthErrorMapper.userFacingError(from: error))
                     return
                 }
                 // 4. 写 Firestore 用户文档，注册时的几个列表先落空字典
@@ -96,7 +96,7 @@ final class UserViewModel {
     func login(email: String, password: String) {
         Auth.auth().signIn(withEmail: email, password: password) { [weak self] _, error in
             if let error {
-                self?.delegate?.didError(error)
+                self?.delegate?.didError(AuthErrorMapper.userFacingError(from: error))
             } else {
                 self?.delegate?.didSignInSuccessful()
             }
