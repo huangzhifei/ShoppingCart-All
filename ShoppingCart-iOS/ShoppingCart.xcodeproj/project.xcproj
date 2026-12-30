@@ -38,7 +38,7 @@
     },
   ],
   "files": [
-    { "path": "README.md", "target-membership": [ "ShoppingCart/resources" ] },
+    { "path": "README.md" },
     {
       "kind": "folder",
       "path": "ShoppingCart",
