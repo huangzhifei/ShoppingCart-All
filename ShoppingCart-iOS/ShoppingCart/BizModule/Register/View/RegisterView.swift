@@ -119,13 +119,27 @@ extension RegisterView: GeneralViewProtocol {
                                    font: .Regular_15,
                                    numberOfLines: 2,
                                    textAlignment: .left)
+        let textAgrement = "I have read the membership agreement, I accept."
+        agreementLabel.attributedText = textAgrement.underlineAttriStringText(text: "I have read the membership agreement, I accept.",
+                                                                              rangeText1: "",
+                                                                              rangeText1Font: .Regular_15,
+                                                                              rangeText1Color: .black,
+                                                                              rangeText2: "membership agreement",
+                                                                              rangeText2Font: .Regular_15,
+                                                                              rangeText2Color: .mainAppColor)
 
-//        let textAgrement = "I have read the membership agreement, I accept."
-//        agreementLabel.attributedText = textAgrement.underlineAttriStringText(text: "I have read the membership agreement, I accept.", rangeText1: "", rangeText1Font: .Regular_15, rangeText1Color: .black, rangeText2: "membership agreement", rangeText2Font: .Regular_15, rangeText2Color: .mainAppColor)
-//
-//        signInLabel.createLabel(text: "Already a Member? Sign In", backgroundColor: .clear, font: .Regular_15, textAlignment: .center)
-//        let text = "Already a Member? Sign In"
-//        signInLabel.attributedText = text.underlineAttriStringText(text: "Already a Member? Sign In", rangeText1: "Already a Member?", rangeText1Font: .Regular_15, rangeText1Color: .black, rangeText2: "Sign In", rangeText2Font: .Regular_15, rangeText2Color: .mainAppColor)
+        signInLabel.createLabel(text: "Already a Member? Sign In",
+                                backgroundColor: .clear,
+                                font: .Regular_15,
+                                textAlignment: .center)
+        let text = "Already a Member? Sign In"
+        signInLabel.attributedText = text.underlineAttriStringText(text: "Already a Member? Sign In",
+                                                                   rangeText1: "Already a Member?",
+                                                                   rangeText1Font: .Regular_15,
+                                                                   rangeText1Color: .black,
+                                                                   rangeText2: "Sign In",
+                                                                   rangeText2Font: .Regular_15,
+                                                                   rangeText2Color: .mainAppColor)
 
         securityButton.createButton(titleColor: .systemGray)
         securityButton.setImage(UIImage(systemName: "eye.slash"), for: .normal)
