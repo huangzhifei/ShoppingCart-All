@@ -10,7 +10,7 @@ ShoppingCart-iOS/
 ├── README.md                   # 本文件：本端唯一入口说明
 └── ShoppingCart/
     ├── AppMain/                # AppDelegate（Firebase 初始化）、SceneDelegate（建 Window、设根控制器）
-    ├── BizModule/              # 业务模块：OnBoarding、Register
+    ├── BizModule/              # 业务模块：OnBoarding、Register（按 View / ViewModel / Service 分层）
     ├── Components/             # 通用 UI 组件：Button / CollectionView / ImageView / Label / PageControl
     ├── Resources/              # Assets.xcassets、字体、LaunchScreen.storyboard
     ├── Tools/                  # COLLECTION_USERS（Firestore 集合）、AuthErrorMapper、Extension
@@ -62,6 +62,12 @@ Firebase Auth 的错误码统一由 `Tools/AuthErrorMapper.swift` 翻译成中�
 - `AuthErrorMapper.userFacingError(from:)` 返回面向用户的错误，已覆盖 `emailAlreadyInUse`、`weakPassword`、`wrongPassword`、`userNotFound`、`invalidEmail`、`networkError`、`tooManyRequests`、`userDisabled`、`operationNotAllowed`；
 - 未覆盖的错误码、非 Auth 错误（如 Firestore）原样返回，`error.localizedDescription` 仍是原文，不会被吞掉；
 - 已知错误码返回 `AuthLocalizedError`，`errorDescription` 为「中文提示（Firebase 原文）」，原始错误保留在 `underlying` 中。
+
+## Register 模块分层
+
+- `View/`：只做布局和展示，表单校验结论由 `RegisterFormValidating` 返回后落到对应控件（红框 / 协议勾选框高亮 / `passwordShortError()`），默认使用零依赖的 `RegisterFormValidator`，不持有 ViewModel；
+- `ViewModel/`：`UserViewModel` 只负责注册、登录流程编排，不再直接引用 Firebase；表单规则放在同目录的 `RegisterFormValidator`（`RegisterFormInput` → `RegisterFormValidationError`，无 Firebase/UIKit 依赖）；
+- `Service/`：`AuthService`（默认实现 `FirebaseAuthService`）与 `UserRepository`（默认实现 `FirestoreUserRepository`），是本模块唯一直接接触 FirebaseAuth / Firestore 的地方。
 
 ## 注意
 
