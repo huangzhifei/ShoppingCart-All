@@ -8,123 +8,139 @@
 import UIKit
 
 extension UIFont {
-    @nonobjc class var Light_11: UIFont{
-        return UIFont(name: "TitilliumWeb-Light", size: 11)!
-    }
-    @nonobjc class var Light_10 : UIFont {
-        return UIFont(name: "TitilliumWeb-Light", size: 10)!
-    }
-    @nonobjc class var Light_14 : UIFont {
-        return UIFont(name: "TitilliumWeb-Light", size: 14)!
-    }
-    @nonobjc class var Light_9 : UIFont {
-        return UIFont(name: "TitilliumWeb-Light", size: 9)!
-    }
-    
-    @nonobjc class var Regular_10 : UIFont {
-        return UIFont(name: "TitilliumWeb-Regular", size: 10)!
-    }
-    
-    @nonobjc class var Regular_11 : UIFont {
-        return UIFont(name: "TitilliumWeb-Regular", size: 11)!
-    }
-    @nonobjc class var Regular_12 : UIFont {
-        return UIFont(name: "TitilliumWeb-Regular", size: 12)!
+    static var Light_11: UIFont {
+        return UIFont(name: "TitilliumWeb-Light", size: 11) ?? .systemFont(ofSize: 11, weight: .light)
     }
 
-    @nonobjc class var Regular_14 : UIFont {
-        return UIFont(name: "TitilliumWeb-Regular", size: 14)!
-    }
-    @nonobjc class var Regular_15 : UIFont {
-        return UIFont(name: "TitilliumWeb-Regular", size: 15)!
-    }
-    @nonobjc class var Regular_16 : UIFont {
-        return UIFont(name: "TitilliumWeb-Regular", size: 16)!
-    }
-    @nonobjc class var Regular_18 : UIFont {
-        return UIFont(name: "TitilliumWeb-Regular", size: 18)!
-    }
-    @nonobjc class var Regular_24 : UIFont {
-        return UIFont(name: "TitilliumWeb-Regular", size: 24)!
-    }
-    @nonobjc class var Semibold_16_italic : UIFont {
-        return UIFont(name: "TitilliumWeb-SemiBoldItalic", size: 16)!
-    }
-    @nonobjc class var Semibold_14_italic : UIFont {
-        return UIFont(name: "TitilliumWeb-SemiBoldItalic", size: 14)!
-    }
-    
-    @nonobjc class var Semibold_6 : UIFont {
-        return UIFont(name: "TitilliumWeb-SemiBold", size: 6)!
-    }
-    
-    @nonobjc class var Semibold_9 : UIFont {
-        return UIFont(name: "TitilliumWeb-SemiBold", size: 9)!
-    }
-    
-    @nonobjc class var Semibold_10 : UIFont {
-        return UIFont(name: "TitilliumWeb-SemiBold", size: 10)!
+    static var Light_10: UIFont {
+        return UIFont(name: "TitilliumWeb-Light", size: 10) ?? .systemFont(ofSize: 10, weight: .light)
     }
 
-    @nonobjc class var Semibold_11 : UIFont {
-        return UIFont(name: "TitilliumWeb-SemiBold", size: 11)!
+    static var Light_14: UIFont {
+        return UIFont(name: "TitilliumWeb-Light", size: 14) ?? .systemFont(ofSize: 14, weight: .light)
+    }
+
+    static var Light_9: UIFont {
+        return UIFont(name: "TitilliumWeb-Light", size: 9) ?? .systemFont(ofSize: 9, weight: .light)
     }
     
-    @nonobjc class var Semibold_12 : UIFont {
-        return UIFont(name: "TitilliumWeb-SemiBold", size: 12)!
-    }
-    @nonobjc class var Semibold_14 : UIFont {
-        return UIFont(name: "TitilliumWeb-SemiBold", size: 14)!
-    }
-    @nonobjc class var Semibold_15 : UIFont {
-        return UIFont(name: "TitilliumWeb-SemiBold", size: 15)!
-    }
-    @nonobjc class var Semibold_16 : UIFont {
-        return UIFont(name: "TitilliumWeb-SemiBold", size: 16)!
-    }
-    @nonobjc class var Semibold_18 : UIFont {
-        return UIFont(name: "TitilliumWeb-SemiBold", size: 18)!
+    static var Regular_10: UIFont {
+        return UIFont(name: "TitilliumWeb-Regular", size: 10) ?? .systemFont(ofSize: 10, weight: .regular)
     }
     
-    @nonobjc class var Semibold_20 : UIFont {
-        return UIFont(name: "TitilliumWeb-SemiBold", size: 20)!
+    static var Regular_11: UIFont {
+        return UIFont(name: "TitilliumWeb-Regular", size: 11) ?? .systemFont(ofSize: 11, weight: .regular)
     }
-    @nonobjc class var Semibold_22 : UIFont {
-        return UIFont(name: "TitilliumWeb-SemiBold", size: 22)!
+
+    static var Regular_12: UIFont {
+        return UIFont(name: "TitilliumWeb-Regular", size: 12) ?? .systemFont(ofSize: 12, weight: .regular)
     }
-    @nonobjc class var Semibold_24 : UIFont {
-        return UIFont(name: "TitilliumWeb-Semibold", size: 24)!
+
+    static var Regular_14: UIFont {
+        return UIFont(name: "TitilliumWeb-Regular", size: 14) ?? .systemFont(ofSize: 14, weight: .regular)
+    }
+
+    static var Regular_15: UIFont {
+        return UIFont(name: "TitilliumWeb-Regular", size: 15) ?? .systemFont(ofSize: 15, weight: .regular)
+    }
+
+    static var Regular_16: UIFont {
+        return UIFont(name: "TitilliumWeb-Regular", size: 16) ?? .systemFont(ofSize: 16, weight: .regular)
+    }
+
+    static var Regular_18: UIFont {
+        return UIFont(name: "TitilliumWeb-Regular", size: 18) ?? .systemFont(ofSize: 18, weight: .regular)
+    }
+
+    static var Regular_24: UIFont {
+        return UIFont(name: "TitilliumWeb-Regular", size: 24) ?? .systemFont(ofSize: 24, weight: .regular)
     }
     
-    @nonobjc class var Bold_10 : UIFont {
-        return UIFont(name: "TitilliumWeb-Bold", size: 10)!
-    }
-    @nonobjc class var Bold_11 : UIFont {
-        return UIFont(name: "TitilliumWeb-Bold", size: 11)!
-    }
-    @nonobjc class var Bold_12 : UIFont {
-        return UIFont(name: "TitilliumWeb-Bold", size: 12)!
-    }
-    @nonobjc class var Bold_14 : UIFont {
-        return UIFont(name: "TitilliumWeb-Bold", size: 14)!
-    }
-    @nonobjc class var Bold_15 : UIFont {
-        return UIFont(name: "TitilliumWeb-Bold", size: 15)!
+    static var Semibold_6: UIFont {
+        return UIFont(name: "TitilliumWeb-SemiBold", size: 6) ?? .systemFont(ofSize: 6, weight: .semibold)
     }
     
-    @nonobjc class var Bold_16 : UIFont {
-        return UIFont(name: "TitilliumWeb-Bold", size: 16)! ;
+    static var Semibold_9: UIFont {
+        return UIFont(name: "TitilliumWeb-SemiBold", size: 9) ?? .systemFont(ofSize: 9, weight: .semibold)
     }
-    @nonobjc class var Bold_18 : UIFont {
-        return UIFont(name: "TitilliumWeb-Bold", size: 18)!
+    
+    static var Semibold_10: UIFont {
+        return UIFont(name: "TitilliumWeb-SemiBold", size: 10) ?? .systemFont(ofSize: 10, weight: .semibold)
     }
-    @nonobjc class var Bold_20 : UIFont {
-        return UIFont(name: "TitilliumWeb-Bold", size: 20)!
+
+    static var Semibold_11: UIFont {
+        return UIFont(name: "TitilliumWeb-SemiBold", size: 11) ?? .systemFont(ofSize: 11, weight: .semibold)
     }
-    @nonobjc class var Bold_24 : UIFont {
-        return UIFont(name: "TitilliumWeb-Bold", size: 24)!
+    
+    static var Semibold_12: UIFont {
+        return UIFont(name: "TitilliumWeb-SemiBold", size: 12) ?? .systemFont(ofSize: 12, weight: .semibold)
     }
-    @nonobjc class var Bold_44 : UIFont {
-        return UIFont(name: "TitilliumWeb-Bold", size: 44)!
+
+    static var Semibold_14: UIFont {
+        return UIFont(name: "TitilliumWeb-SemiBold", size: 14) ?? .systemFont(ofSize: 14, weight: .semibold)
+    }
+
+    static var Semibold_15: UIFont {
+        return UIFont(name: "TitilliumWeb-SemiBold", size: 15) ?? .systemFont(ofSize: 15, weight: .semibold)
+    }
+
+    static var Semibold_16: UIFont {
+        return UIFont(name: "TitilliumWeb-SemiBold", size: 16) ?? .systemFont(ofSize: 16, weight: .semibold)
+    }
+
+    static var Semibold_18: UIFont {
+        return UIFont(name: "TitilliumWeb-SemiBold", size: 18) ?? .systemFont(ofSize: 18, weight: .semibold)
+    }
+    
+    static var Semibold_20: UIFont {
+        return UIFont(name: "TitilliumWeb-SemiBold", size: 20) ?? .systemFont(ofSize: 20, weight: .semibold)
+    }
+
+    static var Semibold_22: UIFont {
+        return UIFont(name: "TitilliumWeb-SemiBold", size: 22) ?? .systemFont(ofSize: 22, weight: .semibold)
+    }
+
+    static var Semibold_24: UIFont {
+        return UIFont(name: "TitilliumWeb-SemiBold", size: 24) ?? .systemFont(ofSize: 24, weight: .semibold)
+    }
+    
+    static var Bold_10: UIFont {
+        return UIFont(name: "TitilliumWeb-Bold", size: 10) ?? .systemFont(ofSize: 10, weight: .bold)
+    }
+
+    static var Bold_11: UIFont {
+        return UIFont(name: "TitilliumWeb-Bold", size: 11) ?? .systemFont(ofSize: 11, weight: .bold)
+    }
+
+    static var Bold_12: UIFont {
+        return UIFont(name: "TitilliumWeb-Bold", size: 12) ?? .systemFont(ofSize: 12, weight: .bold)
+    }
+
+    static var Bold_14: UIFont {
+        return UIFont(name: "TitilliumWeb-Bold", size: 14) ?? .systemFont(ofSize: 14, weight: .bold)
+    }
+
+    static var Bold_15: UIFont {
+        return UIFont(name: "TitilliumWeb-Bold", size: 15) ?? .systemFont(ofSize: 15, weight: .bold)
+    }
+    
+    static var Bold_16: UIFont {
+        return UIFont(name: "TitilliumWeb-Bold", size: 16) ?? .systemFont(ofSize: 16, weight: .bold)
+    }
+
+    static var Bold_18: UIFont {
+        return UIFont(name: "TitilliumWeb-Bold", size: 18) ?? .systemFont(ofSize: 18, weight: .bold)
+    }
+
+    static var Bold_20: UIFont {
+        return UIFont(name: "TitilliumWeb-Bold", size: 20) ?? .systemFont(ofSize: 20, weight: .bold)
+    }
+
+    static var Bold_24: UIFont {
+        return UIFont(name: "TitilliumWeb-Bold", size: 24) ?? .systemFont(ofSize: 24, weight: .bold)
+    }
+
+    static var Bold_44: UIFont {
+        return UIFont(name: "TitilliumWeb-Bold", size: 44) ?? .systemFont(ofSize: 44, weight: .bold)
     }
 }
