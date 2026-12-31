@@ -35,6 +35,8 @@ class RegisterView: UIView {
     var securityPasswordAgain = false
     var checkButton: Bool? = false
     weak var interface: RegisterViewInterfaceProtocol?
+    /// 表单校验实现：零依赖的 RegisterFormValidator，View 不再持有带 Firebase 依赖的 ViewModel
+    var formValidator: RegisterFormValidating = RegisterFormValidator()
 
     override init(frame: CGRect) {
         super.init(frame: .zero)
@@ -190,27 +192,43 @@ extension RegisterView {
     }
 
     @objc func signUpTapped() {
-        if usernameTextField.text == "" {
-            resetTextFieldStatus()
+        let input = RegisterFormInput(username: usernameTextField.text ?? "",
+                                      email: emailTextField.text ?? "",
+                                      password: passwordTextField.text ?? "",
+                                      againPassword: againPasswordTextField.text ?? "",
+                                      agreedToAgreement: checkButton == true)
+        // 校验规则在 RegisterFormValidator，View 只负责把结论展示到对应控件
+        guard let error = formValidator.validate(input) else {
+            interface?.registerViewSignUpTapped()
+            return
+        }
+        show(error)
+    }
+
+    /// 按校验结论展示错误
+    private func show(_ error: RegisterFormValidationError) {
+        // 协议未勾选时沿用原逻辑：只高亮勾选框，不重置输入框边框
+        if case .agreementNotAccepted = error {
+            agreementCheckButton.emptyCheckButton()
+            return
+        }
+        resetTextFieldStatus()
+        switch error {
+        case .emptyUsername:
             usernameTextField.makeError()
-        } else if emailTextField.text == "" {
-            resetTextFieldStatus()
+        case .emptyEmail:
             emailTextField.makeError()
-        } else if passwordTextField.text == "" {
-            resetTextFieldStatus()
+        case .emptyPassword:
             passwordTextField.makeError()
-        } else if againPasswordTextField.text == "" {
-            resetTextFieldStatus()
+        case .emptyAgainPassword:
             againPasswordTextField.makeError()
-        } else if passwordTextField.text!.count < 6 {
-            resetTextFieldStatus()
+        case .passwordTooShort:
             passwordTextField.makeError()
             againPasswordTextField.makeError()
             interface?.passwordShortError()
-        } else if checkButton == false {
-            agreementCheckButton.emptyCheckButton()
-        } else {
-            interface?.registerViewSignUpTapped()
+        case .agreementNotAccepted:
+            // 上面已提前返回
+            break
         }
     }
 
