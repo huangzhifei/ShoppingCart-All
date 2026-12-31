@@ -158,39 +158,49 @@ extension LoginView {
         upView.snp.makeConstraints { make in
             make.top.equalTo(self.snp.top).offset(0)
             make.leading.trailing.equalTo(self).offset(0)
-            make.height.equalTo(ScreenSize.height / 2)
+            // 半屏背景按父视图高度取比例，横屏时随父视图收缩，不再以外屏高度为基准而溢出
+            make.height.equalTo(self.snp.height).multipliedBy(0.5)
         }
     }
 
     func middleViewConstraints() {
         middleView.snp.makeConstraints { make in
-            make.top.equalTo(self.snp.top).offset(100)
-            make.leading.equalTo(self.snp.leading).offset(20)
-            make.trailing.equalTo(self.snp.trailing).offset(-20)
-            make.height.equalTo(ScreenSize.height - 160)
+            // 宽度跟随父视图（iPhone 竖屏仍是左右各 20），iPad 上限制最大宽度后居中
+            make.centerX.equalTo(self)
+            make.width.equalTo(self).offset(-40).priority(.high)
+            make.width.lessThanOrEqualTo(520)
+            // 上下贴安全区：优先保留 40 / 30 的边距，可用高度不足时由下面的最小边距与内部最小间距让位
+            make.top.equalTo(self.safeAreaLayoutGuide.snp.top).offset(40).priority(.high)
+            make.top.greaterThanOrEqualTo(self.safeAreaLayoutGuide.snp.top).offset(8)
+            make.bottom.equalTo(self.safeAreaLayoutGuide.snp.bottom).offset(-30).priority(.high)
+            make.bottom.lessThanOrEqualTo(self.safeAreaLayoutGuide.snp.bottom).offset(-8)
         }
     }
 
     func signInLabelConstraints() {
         signInLabel.snp.makeConstraints { make in
-            make.top.equalTo(middleView.snp.top).offset(20)
-            make.leading.trailing.equalTo(self).offset(0)
+            make.top.equalTo(middleView.snp.top).offset(20).priority(.high)
+            make.top.greaterThanOrEqualTo(middleView.snp.top).offset(8)
+            make.leading.trailing.equalTo(middleView).offset(0)
             make.height.equalTo(60)
         }
     }
 
     func emailTextFiledConstraints() {
         emailTextField.snp.makeConstraints { make in
-            make.top.equalTo(signInLabel.snp.bottom).offset(40)
-            make.leading.equalTo(self.snp.leading).offset(25)
-            make.trailing.equalTo(self.snp.trailing).offset(-25)
+            make.top.equalTo(signInLabel.snp.bottom).offset(40).priority(.high)
+            make.top.greaterThanOrEqualTo(signInLabel.snp.bottom).offset(8)
+            // 输入框改为相对卡片内缩 5（等价于改动前距视图边缘 25），iPad 上卡片限宽后不会溢出卡片
+            make.leading.equalTo(middleView.snp.leading).offset(5)
+            make.trailing.equalTo(middleView.snp.trailing).offset(-5)
             make.height.equalTo(50)
         }
     }
 
     func passwordTextFiledConstraints() {
         passwordTextField.snp.makeConstraints { make in
-            make.top.equalTo(emailTextField.snp.bottom).offset(20)
+            make.top.equalTo(emailTextField.snp.bottom).offset(20).priority(.high)
+            make.top.greaterThanOrEqualTo(emailTextField.snp.bottom).offset(8)
             make.leading.trailing.equalTo(emailTextField).offset(0)
             make.height.equalTo(emailTextField)
         }
@@ -198,7 +208,8 @@ extension LoginView {
 
     func signInButtonConstraints() {
         signInButton.snp.makeConstraints { make in
-            make.top.equalTo(passwordTextField.snp.bottom).offset(20)
+            make.top.equalTo(passwordTextField.snp.bottom).offset(20).priority(.high)
+            make.top.greaterThanOrEqualTo(passwordTextField.snp.bottom).offset(8)
             make.leading.trailing.equalTo(emailTextField).offset(0)
             make.height.equalTo(emailTextField)
         }
@@ -206,7 +217,10 @@ extension LoginView {
 
     func signUpLabelConstraints() {
         signUpLabel.snp.makeConstraints { make in
+            // 底部文案固定在卡片底部，并被下面的按钮从下方顶住：
+            // 空间够时保持原位置，空间不足时先压缩上面的间距，不会压到按钮上
             make.top.equalTo(middleView.snp.bottom).offset(-30)
+            make.top.greaterThanOrEqualTo(signInButton.snp.bottom).offset(8)
             make.leading.trailing.equalTo(passwordTextField).offset(0)
             make.height.equalTo(30)
         }

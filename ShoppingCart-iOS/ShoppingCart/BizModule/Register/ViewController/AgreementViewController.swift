@@ -65,7 +65,8 @@ extension AgreementViewController {
             make.top.equalTo(self.view.snp.top).offset(50)
             make.leading.equalTo(self.view.snp.leading).offset(10)
             make.trailing.equalTo(self.view.snp.trailing).offset(-10)
-            make.height.equalTo(ScreenSize.height)
+            // 高度不再取屏幕高度，改为下贴安全区底部，横屏时随可视区收缩
+            make.bottom.equalTo(self.view.safeAreaLayoutGuide.snp.bottom).offset(-12)
         }
     }
 

@@ -271,39 +271,53 @@ extension RegisterView {
         upView.snp.makeConstraints { make in
             make.top.equalTo(self.snp.top).offset(0)
             make.leading.trailing.equalTo(self).offset(0)
-            make.height.equalTo(ScreenSize.height / 2)
+            // 半屏背景按父视图高度取比例，横屏时随父视图收缩，不再以外屏高度为基准而溢出
+            make.height.equalTo(self.snp.height).multipliedBy(0.5)
         }
     }
 
     func middleViewConstraints() {
         middleView.snp.makeConstraints { make in
-            make.top.equalTo(self.snp.top).offset(80)
-            make.leading.equalTo(self.snp.leading).offset(20)
-            make.trailing.equalTo(self.snp.trailing).offset(-20)
-            make.height.equalTo(ScreenSize.height - 160)
+            // 宽度跟随父视图（iPhone 竖屏仍是左右各 20），iPad 上限制最大宽度后居中
+            make.centerX.equalTo(self)
+            make.width.equalTo(self).offset(-40).priority(.high)
+            make.width.lessThanOrEqualTo(520)
+            // 上下贴安全区：优先保留 20 / 30 的边距，可用高度不足时由最小边距与内部最小间距让位
+            make.top.equalTo(self.safeAreaLayoutGuide.snp.top).offset(20).priority(.high)
+            make.top.greaterThanOrEqualTo(self.safeAreaLayoutGuide.snp.top).offset(8)
+            make.bottom.equalTo(self.safeAreaLayoutGuide.snp.bottom).offset(-30).priority(.high)
+            make.bottom.lessThanOrEqualTo(self.safeAreaLayoutGuide.snp.bottom).offset(-8)
         }
     }
 
     func signUpLabelConstraints() {
         signUpLabel.snp.makeConstraints { make in
-            make.top.equalTo(self.middleView.snp.top).offset(20)
-            make.leading.trailing.equalTo(self).offset(0)
-            make.height.equalTo(60)
+            make.top.equalTo(self.middleView.snp.top).offset(20).priority(.high)
+            make.top.greaterThanOrEqualTo(self.middleView.snp.top).offset(8)
+            make.leading.trailing.equalTo(self.middleView).offset(0)
+            // 标题高度优先 60，空间紧张时最低压到 52（44 号字仍不会被裁切）
+            make.height.equalTo(60).priority(.high)
+            make.height.greaterThanOrEqualTo(52)
         }
     }
 
     func usernameTextFiledConstraints() {
         usernameTextField.snp.makeConstraints { make in
-            make.top.equalTo(self.signUpLabel.snp.bottom).offset(20)
-            make.leading.equalTo(self.snp.leading).offset(25)
-            make.trailing.equalTo(self.snp.trailing).offset(-25)
-            make.height.equalTo(45)
+            make.top.equalTo(self.signUpLabel.snp.bottom).offset(20).priority(.high)
+            make.top.greaterThanOrEqualTo(self.signUpLabel.snp.bottom).offset(6)
+            // 输入框改为相对卡片内缩 5（等价于改动前距视图边缘 25），iPad 上卡片限宽后不会溢出卡片
+            make.leading.equalTo(self.middleView.snp.leading).offset(5)
+            make.trailing.equalTo(self.middleView.snp.trailing).offset(-5)
+            // 高度优先 45，空间紧张时最低压到 30，其余输入框跟随这个高度
+            make.height.equalTo(45).priority(.high)
+            make.height.greaterThanOrEqualTo(30)
         }
     }
 
     func emailTextFiledConstraints() {
         emailTextField.snp.makeConstraints { make in
-            make.top.equalTo(self.usernameTextField.snp.bottom).offset(15)
+            make.top.equalTo(self.usernameTextField.snp.bottom).offset(15).priority(.high)
+            make.top.greaterThanOrEqualTo(self.usernameTextField.snp.bottom).offset(6)
             make.leading.trailing.equalTo(self.usernameTextField).offset(0)
             make.height.equalTo(self.usernameTextField).offset(0)
         }
@@ -311,7 +325,8 @@ extension RegisterView {
 
     func passwordTextFiledConstraints() {
         passwordTextField.snp.makeConstraints { make in
-            make.top.equalTo(self.emailTextField.snp.bottom).offset(15)
+            make.top.equalTo(self.emailTextField.snp.bottom).offset(15).priority(.high)
+            make.top.greaterThanOrEqualTo(self.emailTextField.snp.bottom).offset(6)
             make.leading.trailing.equalTo(self.usernameTextField).offset(0)
             make.height.equalTo(self.usernameTextField).offset(0)
         }
@@ -319,7 +334,8 @@ extension RegisterView {
 
     func againPasswordTextFiledConstraints() {
         againPasswordTextField.snp.makeConstraints { make in
-            make.top.equalTo(self.passwordTextField.snp.bottom).offset(15)
+            make.top.equalTo(self.passwordTextField.snp.bottom).offset(15).priority(.high)
+            make.top.greaterThanOrEqualTo(self.passwordTextField.snp.bottom).offset(6)
             make.leading.trailing.equalTo(self.usernameTextField).offset(0)
             make.height.equalTo(self.usernameTextField).offset(0)
         }
@@ -327,7 +343,8 @@ extension RegisterView {
 
     func signUpButtonConstraints() {
         signUpButton.snp.makeConstraints { make in
-            make.top.equalTo(self.againPasswordTextField.snp.bottom).offset(15)
+            make.top.equalTo(self.againPasswordTextField.snp.bottom).offset(15).priority(.high)
+            make.top.greaterThanOrEqualTo(self.againPasswordTextField.snp.bottom).offset(6)
             make.leading.trailing.equalTo(self.usernameTextField).offset(0)
             make.height.equalTo(self.usernameTextField).offset(0)
         }
@@ -335,7 +352,8 @@ extension RegisterView {
 
     func agremmentCheckButtonConstraints() {
         agreementCheckButton.snp.makeConstraints { make in
-            make.top.equalTo(self.signUpButton.snp.bottom).offset(5)
+            make.top.equalTo(self.signUpButton.snp.bottom).offset(5).priority(.high)
+            make.top.greaterThanOrEqualTo(self.signUpButton.snp.bottom).offset(4)
             make.leading.equalTo(self.usernameTextField).offset(0)
             make.height.width.equalTo(20)
         }
@@ -351,7 +369,10 @@ extension RegisterView {
 
     func signInLabelConstraints() {
         signInLabel.snp.makeConstraints { make in
+            // 底部文案固定在卡片底部，并被上面的协议行从下方顶住：
+            // 空间够时保持原位置，空间不足时先压缩上面的间距，不会压到协议行上
             make.top.equalTo(self.middleView.snp.bottom).offset(-30)
+            make.top.greaterThanOrEqualTo(self.agreementLabel.snp.bottom).offset(6)
             make.leading.equalTo(self.usernameTextField.snp.leading).offset(0)
             make.trailing.equalTo(self.usernameTextField.snp.trailing).offset(0)
             make.height.equalTo(30)
